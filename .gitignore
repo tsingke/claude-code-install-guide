@@ -1,0 +1,7 @@
+.claude/
+.DS_Store
+.playwright-mcp/
+.impeccable/
+
+# 原始草稿，不纳入版本库
+安装claude code（配置好clash verge代理）.txt
