@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="一份面向中国大陆用户的 Claude Code 本地安装教程，覆盖 Windows、macOS 与 Linux：准备 Clash Verge 代理、运行官方安装脚本、配置 PATH、修复地区限制报错，并用 cc-switch 接入 DeepSeek。页面是带侧边导航、终端示意图和完成清单的现代中文图文指南，并附 6 个 Claude Code × DeepSeek 常见应用场景范例与提问模板。">
+<meta name="claude:search" content="一份面向中国大陆用户的 Claude Code 系统教程，覆盖 Windows、macOS 与 Linux：从 Clash Verge 代理安装、地区限制修复、接入 DeepSeek，到常用与进阶命令、模型切换与思考强度、上下文管理、Skills 与 MCP 扩展，并附通用实战范例与面向本科生、研究生的校园场景。页面是带侧边导航、终端示意图和完成清单的现代中文图文指南。">
 <meta name="author" content="tsingke">
-<meta name="description" content="适用于 Windows、macOS 与 Linux 的 Claude Code 本地安装教程，涵盖代理安装、PATH 配置、地区限制修复与 DeepSeek 接入，并附 6 个常见应用场景。">
+<meta name="description" content="适用于 Windows、macOS 与 Linux 的 Claude Code 中文系统教程，涵盖代理安装、地区限制修复、DeepSeek 接入、命令速查、模型与思考强度、上下文管理、Skills 与 MCP 扩展、实战范例以及本科生与研究生校园场景。">
 <link rel="canonical" href="https://tsingke.github.io/claude-code-install-guide/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claude Code 国内安装指南">
@@ -45,6 +45,7 @@
   --accent-soft:#fbeee8;
   --accent-border:#f1cdbd;
   --accent-glow:rgba(217,119,87,.20);
+  --title-accent:#a34624;
   --accent-shadow:rgba(185,84,46,.35);
   --fill-accent:#b9542e;
   --fill-accent-hover:#a34624;
@@ -111,7 +112,7 @@
     --accent-strong:#f0a184;
     --accent-soft:rgba(217,119,87,.14);
     --accent-border:rgba(229,137,106,.32);
-    --accent-glow:rgba(217,119,87,.22);
+    --accent-glow:rgba(217,119,87,.22); --title-accent:#f0a184;
     --accent-shadow:rgba(0,0,0,.45); --fill-accent:#b9542e; --fill-accent-hover:#a34624; --fill-teal:#1b7d6f;
     --teal:#5cb8aa;
     --teal-soft:rgba(47,160,144,.15);
@@ -148,7 +149,7 @@
   --accent-strong:#f0a184;
   --accent-soft:rgba(217,119,87,.14);
   --accent-border:rgba(229,137,106,.32);
-  --accent-glow:rgba(217,119,87,.22);
+  --accent-glow:rgba(217,119,87,.22); --title-accent:#f0a184;
   --accent-shadow:rgba(0,0,0,.45); --fill-accent:#b9542e; --fill-accent-hover:#a34624; --fill-teal:#1b7d6f;
   --teal:#5cb8aa;
   --teal-soft:rgba(47,160,144,.15);
@@ -231,18 +232,18 @@ img,svg{max-width:100%}
 .os-switch .ico{width:14px;height:14px}
 
 /* — Sidebar — */
-.sidebar{position:fixed;top:var(--header-h);bottom:0;left:0;width:var(--sidebar-w);z-index:250;background:var(--bg-soft);border-right:1px solid var(--line);padding:26px 18px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.sidebar{position:fixed;top:var(--header-h);bottom:0;left:0;width:var(--sidebar-w);z-index:250;background:var(--bg-soft);border-right:1px solid var(--line);padding:10px 18px 10px;overflow:hidden;display:flex;flex-direction:column;gap:8px;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
 .sidebar-head{display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
 .sidebar-head .brand-text{font-size:16px}
 .side-label{font:600 11px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 10px}
-.side-nav{display:flex;flex-direction:column;gap:2px}
-.side-nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink-2);font-size:14.5px;font-weight:500;padding:9px 10px;border-radius:10px;transition:background .16s,color .16s;position:relative;line-height:1.4}
-.side-nav a .n{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--muted);width:24px;flex:none;letter-spacing:.02em;text-align:center}
+.side-nav{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+.side-nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500;padding:5px 10px;border-radius:10px;transition:background .16s,color .16s;position:relative;line-height:1.4}
+.side-nav a .n{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--muted);width:26px;flex:none;letter-spacing:.01em;text-align:left;font-variant-numeric:tabular-nums}
 .side-nav a:hover{background:var(--surface);color:var(--ink)}
 .side-nav a.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:700}
 .side-nav a.active .n{color:var(--accent-strong)}
 .side-nav a.active::before{content:"";position:absolute;left:-18px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
-.side-card{margin-top:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)}
+.side-card{margin-top:0;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:9px 13px;display:flex;flex-direction:column;gap:5px;box-shadow:var(--shadow-sm)}
 .side-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .side-card-title{font-size:13px;font-weight:700;color:var(--ink)}
 .side-count{font:600 11.5px/1 var(--font-mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -299,11 +300,12 @@ section{scroll-margin-top:calc(var(--header-h) + 20px)}
 .chip-model{--rot:2deg;transform:rotate(2deg)}
 
 /* — Section headers — */
-.sec-head{max-width:760px;display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
-.sec-eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-strong)}
-.sec-num{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:8px;background:var(--fill-accent);color:#fff;font:700 12px/1 var(--font-mono);letter-spacing:.04em}
-.sec-head h2{font-size:clamp(1.6rem,2.7vw,2.1rem);font-weight:900;letter-spacing:-.03em}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:30px;padding:24px 28px 26px;border-radius:22px;background:var(--accent-soft);border:1px solid var(--accent-border)}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font:600 11.5px/1 var(--font-mono);letter-spacing:.05em;color:#fff;background:var(--fill-accent);padding:5px 13px 5px 6px;border-radius:999px;white-space:nowrap}
+.sec-no{display:inline-grid;place-items:center;min-width:34px;height:22px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.2);font:700 11.5px/1 var(--font-mono);letter-spacing:.02em;color:#fff}
+.sec-head h2{font-size:clamp(1.7rem,2.8vw,2.2rem);font-weight:900;letter-spacing:-.03em;color:var(--title-accent)}
 .sec-lead{color:var(--muted);font-size:1.01rem;line-height:1.85}
+.sec-head .sec-lead{color:var(--ink-2);max-width:46em}
 
 /* — Generic stacks / spacing — */
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -622,6 +624,101 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   .formula-grid{grid-template-columns:1fr}
 }
 
+/* — Sidebar part labels — */
+.side-part{display:flex;align-items:center;gap:7px;font:600 11px/1.4 var(--font-mono);letter-spacing:.05em;color:var(--muted);padding:5px 10px 0;white-space:nowrap;flex:none}
+.side-part::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--fill-accent);flex:none}
+.side-part:first-child{padding-top:0}
+.side-part:first-child{padding-top:0}
+.side-part::after{content:"";height:1px;flex:1;background:var(--line);min-width:12px}
+
+/* — Roadmap — */
+.roadmap-title{font-size:1.08rem;font-weight:700;margin-top:34px}
+.roadmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px}
+.roadmap-item{grid-column:span 2;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s;min-width:0}
+.roadmap-item:nth-child(4),.roadmap-item:nth-child(5){grid-column:span 3}
+.roadmap-item:hover{transform:translateY(-2px);border-color:var(--accent-border);box-shadow:var(--shadow-md)}
+.roadmap-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.roadmap-part{font:600 11px/1 var(--font-mono);letter-spacing:.08em;color:var(--accent-strong)}
+.roadmap-top .ico{width:16px;height:16px;color:var(--muted);transition:transform .18s,color .18s}
+.roadmap-item:hover .roadmap-top .ico{transform:translateX(3px);color:var(--accent-strong)}
+.roadmap-item strong{font-family:var(--font-display);font-size:1.05rem;font-weight:700;letter-spacing:-.01em}
+.roadmap-item .rm-desc{font-size:.84rem;color:var(--muted);line-height:1.65}
+.roadmap-item .rm-ch{font:500 11.5px/1.4 var(--font-mono);color:var(--muted)}
+
+/* — Command reference — */
+.cmd-group{margin-bottom:26px}
+.cmd-group-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cmd-group-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.cmd-group-icon .ico{width:19px;height:19px}
+.cmd-group-head h3{font-size:1.04rem;font-weight:700;line-height:1.35}
+.cmd-group-head p{font-size:.82rem;color:var(--muted);line-height:1.5}
+.cmd-table tbody tr:hover{background:var(--surface-2)}
+.cmd-note{font-size:.82rem;color:var(--muted);line-height:1.7;margin-top:8px}
+
+/* — Model & effort — */
+.model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.model-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.model-card .model-k{font:600 11px/1 var(--font-mono);letter-spacing:.08em;color:var(--accent-strong)}
+.model-card h3{font-size:1rem;font-weight:700}
+.model-card p{font-size:.86rem;color:var(--muted);line-height:1.72}
+.model-card .term{margin-top:auto;box-shadow:none}
+.effort-scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.effort-step{--lv:var(--muted);border:1px solid var(--line);border-radius:14px;padding:13px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:4px;min-width:0}
+.effort-step .lv{font:700 13px/1 var(--font-mono);letter-spacing:.03em;color:var(--lv)}
+.effort-step strong{font-size:.86rem;color:var(--ink);line-height:1.4}
+.effort-step span{font-size:.77rem;color:var(--muted);line-height:1.55}
+.effort-step.lv-1{--lv:var(--teal);background:var(--teal-soft);border-color:var(--teal-border)}
+.effort-step.lv-2{--lv:var(--blue);background:var(--blue-soft);border-color:var(--blue-border)}
+.effort-step.lv-3{--lv:var(--amber);background:var(--amber-soft);border-color:var(--amber-border)}
+.effort-step.lv-4{--lv:var(--accent-strong);background:var(--accent-soft);border-color:var(--accent-border)}
+.effort-step.lv-5{--lv:var(--red);background:var(--red-soft);border-color:var(--red-border)}
+.effort-step.lv-auto{--lv:var(--muted);background:var(--surface-2);border-style:dashed}
+
+/* — Resource links — */
+.res-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res-card{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:transform .16s,border-color .16s,box-shadow .16s;min-width:0}
+.res-card:hover{transform:translateY(-2px);border-color:var(--accent-border);box-shadow:var(--shadow-md)}
+.res-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.res-icon .ico{width:18px;height:18px}
+.res-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.res-body strong{font-size:.94rem;font-weight:700;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.45}
+.res-body strong .ico{width:13px;height:13px;color:var(--muted)}
+.res-body code{font-family:var(--font-mono);font-size:11.5px;color:var(--accent-strong);overflow-wrap:anywhere}
+.res-body span{font-size:.8rem;color:var(--muted);line-height:1.6}
+
+/* — MCP — */
+.scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.scope-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.scope-card .node-k{color:var(--accent-strong)}
+.scope-card strong{font-family:var(--font-display);font-size:.98rem;line-height:1.4}
+.scope-card p{font-size:.84rem;color:var(--muted);line-height:1.7}
+.scope-card code{font-family:var(--font-mono);font-size:.82em;background:var(--code-inline-bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--accent-strong);overflow-wrap:anywhere}
+.mcp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mcp-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mcp-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mcp-name{display:flex;align-items:center;gap:9px;min-width:0}
+.mcp-name .tool-icon{width:34px;height:34px;border-radius:10px}
+.mcp-name .tool-icon .ico{width:17px;height:17px}
+.mcp-name h3{font-size:.99rem;font-weight:700;line-height:1.35}
+.mcp-tag{font:600 11px/1 var(--font-mono);letter-spacing:.04em;padding:5px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.mcp-card p{font-size:.86rem;color:var(--muted);line-height:1.72}
+.mcp-card .term{box-shadow:none;margin-top:auto}
+.mcp-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--accent-strong);text-decoration:none;align-self:flex-start;margin-top:2px;overflow-wrap:anywhere}
+.mcp-link .ico{width:13px;height:13px;flex:none}
+.mcp-link:hover{text-decoration:underline}
+
+/* — Skills methods & plain list — */
+.skills-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plain-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plain-list li{display:flex;flex-direction:column;gap:2px;padding:9px 11px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;min-width:0}
+.plain-list code{font-family:var(--font-mono);font-size:.8rem;color:var(--accent-strong);overflow-wrap:anywhere;line-height:1.5}
+.plain-list span{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* — Next chapter link — */
+.next-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:26px;font-size:.92rem;font-weight:600;color:var(--accent-strong);text-decoration:none;padding:10px 14px;border-radius:11px;background:var(--accent-soft);border:1px solid var(--accent-border);transition:transform .16s,background .16s,border-color .16s}
+.next-link:hover{transform:translateX(3px);background:var(--surface);border-color:var(--accent)}
+.next-link .ico{width:16px;height:16px}
+
 /* — Footer — */
 .site-footer{margin-top:80px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem;display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;line-height:1.8}
 .footer-col{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -646,6 +743,11 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   .main{margin-left:0}
 }
 @media (max-width:960px){
+  .roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roadmap-item,.roadmap-item:nth-child(4),.roadmap-item:nth-child(5){grid-column:auto}
+  .roadmap-item:nth-child(5){grid-column:1/-1}
+  .scope-grid{grid-template-columns:1fr}
+  .effort-scale{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tool-card,.tool-card:nth-child(4),.tool-card:nth-child(5){grid-column:auto}
   .tool-card:nth-child(5){grid-column:1/-1}
@@ -671,7 +773,7 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   .lane-tag{flex-direction:row;padding:8px 12px;justify-content:flex-start}
   .lane-flow{grid-template-columns:1fr}
   .arch-arrow{transform:rotate(90deg);padding:2px 0}
-  .concept-grid,.tip-grid,.method-grid,.path-grid,.diff-grid{grid-template-columns:1fr}
+  .concept-grid,.tip-grid,.method-grid,.path-grid,.diff-grid,.model-grid,.res-grid,.mcp-grid,.skills-methods{grid-template-columns:1fr}
   .mini-flow{grid-template-columns:1fr}
   .mf-arrow{transform:rotate(90deg);padding:2px 0}
   .app-mock-body{grid-template-columns:1fr}
@@ -690,13 +792,18 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   .term.compact .term-body{font-size:11.5px;padding:12px 14px}
   .code-line.added{margin:0 -15px;padding:2px 15px}
   .card{padding:18px}
+  .sec-head{padding:18px 18px 20px;border-radius:18px;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(1.5rem,6.4vw,1.9rem)}
 }
 @media (max-width:640px){
   .tool-grid{grid-template-columns:1fr}
   .tool-card:nth-child(5){grid-column:auto}
+  .roadmap{grid-template-columns:1fr}
+  .roadmap-item:nth-child(5){grid-column:auto}
 }
 @media (max-width:480px){
   .concept-grid,.tip-grid{grid-template-columns:1fr}
+  .effort-scale{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-actions{width:100%}
   .hero-actions .btn{flex:1 1 auto}
   .float-chip{display:none}
@@ -806,22 +913,34 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   </div>
   <div class="side-label">教程导航</div>
   <nav class="side-nav" aria-label="章节导航">
-    <a href="#overview"><span class="n">00</span>全景图</a>
-    <a href="#prep"><span class="n">01</span>准备工作</a>
-    <a href="#install"><span class="n">02</span>安装 Claude Code</a>
-    <a href="#path"><span class="n">03</span>配置 PATH</a>
-    <a href="#verify"><span class="n">04</span>验证安装</a>
-    <a href="#region"><span class="n">05</span>修复地区限制</a>
-    <a href="#deepseek"><span class="n">06</span>接入 DeepSeek</a>
-    <a href="#usage"><span class="n">07</span>开始使用</a>
-    <a href="#cases"><span class="n">08</span>实战范例</a>
+    <div class="side-part">安装接入</div>
+    <a href="#overview"><span class="n">1.1</span>全景图</a>
+    <a href="#prep"><span class="n">1.2</span>准备工作</a>
+    <a href="#install"><span class="n">1.3</span>安装 Claude Code</a>
+    <a href="#path"><span class="n">1.4</span>配置 PATH</a>
+    <a href="#verify"><span class="n">1.5</span>验证安装</a>
+    <a href="#region"><span class="n">1.6</span>修复地区限制</a>
+    <a href="#deepseek"><span class="n">1.7</span>接入 DeepSeek</a>
+    <div class="side-part">基础操作</div>
+    <a href="#usage"><span class="n">2.1</span>开始使用</a>
+    <a href="#commands"><span class="n">2.2</span>命令速查</a>
+    <div class="side-part">进阶技巧</div>
+    <a href="#models"><span class="n">3.1</span>模型与思考强度</a>
+    <a href="#context"><span class="n">3.2</span>上下文管理</a>
+    <div class="side-part">能力扩展</div>
+    <a href="#skills"><span class="n">4.1</span>Skills 技能</a>
+    <a href="#mcp"><span class="n">4.2</span>MCP 扩展</a>
+    <div class="side-part">应用实战</div>
+    <a href="#cases"><span class="n">5.1</span>实战范例</a>
+    <a href="#campus"><span class="n">5.2</span>校园场景</a>
+    <div class="side-part">参考</div>
     <a href="#faq"><span class="n">?</span>常见问题</a>
     <a href="#checklist"><span class="n">✓</span>完成清单</a>
   </nav>
   <div class="side-card">
     <div class="side-card-top">
       <span class="side-card-title">安装进度</span>
-      <span class="side-count" id="sideCount">0 / 9 已完成</span>
+      <span class="side-count" id="sideCount">0 / 12 已完成</span>
     </div>
     <div class="side-track" aria-hidden="true"><div class="side-fill" id="sideFill"></div></div>
     <a class="side-link" href="#checklist">查看完成清单 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -836,12 +955,12 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   <!-- ============ Hero ============ -->
   <section class="hero" id="top" aria-labelledby="heroTitle">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>中国大陆 · 本地安装指南</span>
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>中国大陆 · 安装与使用教程</span>
       <h1 id="heroTitle">在中国大陆<br>安装 <span class="grad">Claude Code</span></h1>
-      <p class="hero-lead">涵盖环境准备、代理安装、地区限制修复与 DeepSeek 接入，适用于 Windows、macOS 和 Linux。</p>
+      <p class="hero-lead">涵盖环境准备、代理安装、地区限制修复、DeepSeek 接入，以及模型切换、上下文管理、Skills 与 MCP 扩展，适用于 Windows、macOS 和 Linux。</p>
       <div class="hero-meta">
-        <span class="meta-chip"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>8 个阶段</span>
-        <span class="meta-chip"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>约 20 分钟</span>
+        <span class="meta-chip"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>15 个章节</span>
+        <span class="meta-chip"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>约 40 分钟</span>
         <span class="meta-chip"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>Windows / macOS / Linux</span>
       </div>
       <div class="hero-actions">
@@ -871,9 +990,9 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   <!-- ============ 00 Overview ============ -->
   <section id="overview" aria-labelledby="h-overview">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">00</span><span>OVERVIEW · 全景图</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">1.1</span>安装接入 · 全景图</div>
       <h2 id="h-overview">先了解整体流程</h2>
-      <p class="sec-lead">整个过程分为四步：<strong>用代理下载官方安装脚本 → 配置 PATH → 跳过首次启动的地区检测 → 用 cc-switch 把模型换成 DeepSeek</strong>。先看一遍下面的全景图，再开始操作。</p>
+      <p class="sec-lead">安装阶段分为四步：<strong>用代理下载官方安装脚本 → 配置 PATH → 跳过首次启动的地区检测 → 用 cc-switch 把模型换成 DeepSeek</strong>。看完全景图后，再按下面的教程路线开始学习。</p>
     </header>
 
     <div class="arch-card" role="group" aria-label="方案全景图">
@@ -939,6 +1058,41 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
       </div>
     </div>
 
+
+    <h3 class="roadmap-title">教程路线：五个模块，从安装到进阶</h3>
+    <div class="roadmap">
+      <a class="roadmap-item" href="#prep">
+        <div class="roadmap-top"><span class="roadmap-part">PART 01</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        <strong>安装接入</strong>
+        <span class="rm-desc">从零装好 Claude Code，解决地区限制并接入 DeepSeek</span>
+        <span class="rm-ch">1.1 – 1.7 · 7 节</span>
+      </a>
+      <a class="roadmap-item" href="#usage">
+        <div class="roadmap-top"><span class="roadmap-part">PART 02</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        <strong>基础操作</strong>
+        <span class="rm-desc">开始第一个对话，掌握常用命令与进阶命令</span>
+        <span class="rm-ch">2.1 – 2.2 · 2 节</span>
+      </a>
+      <a class="roadmap-item" href="#models">
+        <div class="roadmap-top"><span class="roadmap-part">PART 03</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        <strong>进阶技巧</strong>
+        <span class="rm-desc">切换模型、调整思考强度，管理上下文与检查点</span>
+        <span class="rm-ch">3.1 – 3.2 · 2 节</span>
+      </a>
+      <a class="roadmap-item" href="#skills">
+        <div class="roadmap-top"><span class="roadmap-part">PART 04</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        <strong>能力扩展</strong>
+        <span class="rm-desc">用 Skills 固化工作流，用 MCP 连接外部工具与数据</span>
+        <span class="rm-ch">4.1 – 4.2 · 2 节</span>
+      </a>
+      <a class="roadmap-item" href="#cases">
+        <div class="roadmap-top"><span class="roadmap-part">PART 05</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        <strong>应用实战</strong>
+        <span class="rm-desc">通用实战范例、本科生与研究生校园场景、问题排查与完成清单</span>
+        <span class="rm-ch">5.1 – 5.2 · 2 节 + 参考</span>
+      </a>
+    </div>
+
     <div class="concept-grid">
       <article class="concept-card">
         <span class="concept-ico tint-accent"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
@@ -961,7 +1115,7 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   <!-- ============ 01 Prep ============ -->
   <section id="prep" aria-labelledby="h-prep">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">01</span><span>STEP 01 · 准备工作</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">1.2</span>安装接入 · 准备工作</div>
       <h2 id="h-prep">先把五个工具备齐</h2>
       <p class="sec-lead">开始前请先装好下面五个工具。除 Clash Verge 需要配置订阅链接（也可以请同学帮忙装好）外，其余软件按默认选项安装即可。全部装好后再进行下一步。</p>
     </header>
@@ -1075,7 +1229,7 @@ table.cmd-table{width:100%;border-collapse:collapse;min-width:470px;font-size:.9
   <!-- ============ 02 Install ============ -->
   <section id="install" aria-labelledby="h-install">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">02</span><span>STEP 02 · 安装 CLAUDE CODE</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">1.3</span>安装接入 · 安装 Claude Code</div>
       <h2 id="h-install">一行脚本安装 Claude Code</h2>
       <p class="sec-lead">打开终端，把三行命令<strong>一起复制，粘贴到同一个窗口</strong>执行。前两行设置当前窗口的代理，第三行通过代理下载并运行官方安装脚本。</p>
     </header>
@@ -1193,7 +1347,7 @@ curl -fsSL <span class="t-url">https://claude.ai/install.sh</span> | bash</code>
   <!-- ============ 03 PATH ============ -->
   <section id="path" aria-labelledby="h-path">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">03</span><span>STEP 03 · 配置 PATH</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">1.4</span>安装接入 · 配置 PATH</div>
       <h2 id="h-path">把 claude 加入 PATH</h2>
       <p class="sec-lead">安装程序把 <code>claude</code> 放在用户目录下的 <code>.local/bin</code> 中，这个目录默认不在系统 PATH 里。把它加入 PATH 后，在终端直接输入 <code>claude</code> 就能启动 Claude Code。</p>
     </header>
@@ -1299,7 +1453,7 @@ curl -fsSL <span class="t-url">https://claude.ai/install.sh</span> | bash</code>
   <!-- ============ 04 Verify ============ -->
   <section id="verify" aria-labelledby="h-verify">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">04</span><span>STEP 04 · 验证安装</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">1.5</span>安装接入 · 验证安装</div>
       <h2 id="h-verify">用 claude --version 确认安装成功</h2>
       <p class="sec-lead">重新打开一个终端窗口，先查看版本号，再启动 Claude Code。能正常输出版本号，说明安装和 PATH 配置都已完成。</p>
     </header>
@@ -1377,7 +1531,7 @@ Note: Claude Code might not be available in your country. Check supported countr
   <!-- ============ 05 Region ============ -->
   <section id="region" aria-labelledby="h-region">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">05</span><span>STEP 05 · 修复地区限制</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">1.6</span>安装接入 · 修复地区限制</div>
       <h2 id="h-region">跳过首次引导，解决地区限制报错</h2>
       <p class="sec-lead">Claude Code 首次启动的引导流程会检测所在国家或地区，不在支持列表内就会拦截 API 连接。解决方法是修改配置文件 <code>.claude.json</code>，新增 <code>"hasCompletedOnboarding": true</code>，跳过首次启动引导。</p>
     </header>
@@ -1531,7 +1685,7 @@ Note: Claude Code might not be available in your country. Check supported countr
   <!-- ============ 06 DeepSeek ============ -->
   <section id="deepseek" aria-labelledby="h-deepseek">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">06</span><span>STEP 06 · 接入 DEEPSEEK</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">1.7</span>安装接入 · 接入 DeepSeek</div>
       <h2 id="h-deepseek">接入 DeepSeek：用 cc-switch 切换模型</h2>
       <p class="sec-lead">到这里 Claude Code 已经可以正常启动。如果想使用 DeepSeek 等第三方模型，用 cc-switch 把供应商配置写入 Claude Code 即可，不需要手动修改环境变量。</p>
     </header>
@@ -1575,7 +1729,7 @@ Note: Claude Code might not be available in your country. Check supported countr
         <span class="flow-badge">3</span>
         <div class="flow-body">
           <h3>填写 API Key 与接口信息</h3>
-          <p>到 DeepSeek 开放平台创建 API Key 并粘贴到这里，确认接口地址为 <code>https://api.deepseek.com/anthropic</code>，模型为 <code>deepseek-chat</code>（以 cc-switch 预设和 DeepSeek 官方文档为准）。</p>
+          <p>到 DeepSeek 开放平台创建 API Key 并粘贴到这里，确认接口地址为 <code>https://api.deepseek.com/anthropic</code>，主模型为 <code>deepseek-flash[1m]</code>（或按需使用 <code>deepseek-v4-pro</code>），以 cc-switch 最新预设和 DeepSeek 官方文档为准。</p>
         </div>
       </div>
       <div class="flow-item">
@@ -1617,7 +1771,7 @@ Note: Claude Code might not be available in your country. Check supported countr
               <div class="am-provider active">
                 <div class="am-provider-info">
                   <strong>DeepSeek</strong>
-                  <small>api.deepseek.com/anthropic · deepseek-chat</small>
+                  <small>api.deepseek.com/anthropic · deepseek-flash[1m]</small>
                 </div>
                 <span class="am-pill">已启用</span>
               </div>
@@ -1653,13 +1807,27 @@ Note: Claude Code might not be available in your country. Check supported countr
   <span class="t-key">"env"</span>: {
     <span class="t-key">"ANTHROPIC_BASE_URL"</span>: <span class="t-str">"https://api.deepseek.com/anthropic"</span>,
     <span class="t-key">"ANTHROPIC_AUTH_TOKEN"</span>: <span class="t-str">"sk-你的DeepSeek密钥"</span>,
-    <span class="t-key">"ANTHROPIC_MODEL"</span>: <span class="t-str">"deepseek-chat"</span>
+    <span class="t-key">"ANTHROPIC_MODEL"</span>: <span class="t-str">"deepseek-flash[1m]"</span>,
+    <span class="t-key">"ANTHROPIC_DEFAULT_OPUS_MODEL"</span>: <span class="t-str">"deepseek-flash[1m]"</span>,
+    <span class="t-key">"ANTHROPIC_DEFAULT_SONNET_MODEL"</span>: <span class="t-str">"deepseek-flash[1m]"</span>,
+    <span class="t-key">"ANTHROPIC_DEFAULT_HAIKU_MODEL"</span>: <span class="t-str">"deepseek-flash"</span>,
+    <span class="t-key">"CLAUDE_CODE_SUBAGENT_MODEL"</span>: <span class="t-str">"deepseek-flash"</span>,
+    <span class="t-key">"CLAUDE_CODE_EFFORT_LEVEL"</span>: <span class="t-str">"max"</span>,
+    <span class="t-key">"CLAUDE_CODE_AUTO_COMPACT_WINDOW"</span>: <span class="t-str">"786432"</span>
   }
 }</code></pre>
           </div>
-          <p>把 <code>sk-你的DeepSeek密钥</code> 替换成你自己的 API Key，保存后重新启动 <code>claude</code> 即可。</p>
+          <p>把 <code>sk-你的DeepSeek密钥</code> 替换成你自己的 API Key，保存后重新启动 <code>claude</code> 即可。以上字段来自 DeepSeek 官方《接入 Claude Code》文档；如果希望默认使用更强的推理模型，可以把 <code>ANTHROPIC_MODEL</code> 等相关项改为 <code>deepseek-v4-pro</code>（按 V4 Pro 计费）。</p>
         </div>
       </details>
+
+      <div class="callout callout-tip">
+        <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>
+        <div class="callout-body">
+          <strong>联网搜索</strong>
+          <p>DeepSeek 的 Anthropic 兼容接口已原生支持 Claude Code 的 Web Search 工具：遇到需要最新信息的问题时，Claude Code 会调用搜索工具，并通过 DeepSeek API 完成检索。</p>
+        </div>
+      </div>
 
       <div class="callout callout-info">
         <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
@@ -1674,7 +1842,7 @@ Note: Claude Code might not be available in your country. Check supported countr
   <!-- ============ 07 Usage ============ -->
   <section id="usage" aria-labelledby="h-usage">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">07</span><span>STEP 07 · 开始使用</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">2.1</span>基础操作 · 开始使用</div>
       <h2 id="h-usage">开始使用 Claude Code</h2>
       <p class="sec-lead">先进入项目文件夹，再启动 Claude Code。它会读取当前目录中的代码，用自然语言描述你的任务即可。</p>
     </header>
@@ -1721,31 +1889,1021 @@ Note: Claude Code might not be available in your country. Check supported countr
         </div>
       </div>
 
-      <div>
-        <h3 style="font-size:1.05rem;margin-bottom:12px">常用命令速查</h3>
+      <a class="next-link" href="#commands">下一节：常用命令与进阶命令速查 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ 08 Commands ============ -->
+  <section id="commands" aria-labelledby="h-commands">
+    <header class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-no">2.2</span>基础操作 · 命令速查</div>
+      <h2 id="h-commands">常用命令与进阶命令速查</h2>
+      <p class="sec-lead">Claude Code 的命令分为两类：在系统终端里直接运行的 <strong>CLI 命令</strong>，以及进入会话后以 <code>/</code> 开头的 <strong>会话内命令</strong>。下面按用途整理了高频命令和进阶命令，在会话中输入 <code>/help</code> 可以查看当前版本支持的全部命令。</p>
+    </header>
+
+    <div class="callout callout-tip" style="margin-bottom:26px">
+      <svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>
+      <div class="callout-body">
+        <strong>先记住这四个就够用了</strong>
+        <p><code>/model</code> 切换模型，<code>/effort</code> 调整思考强度，<code>/compact</code> 压缩上下文，<code>/rewind</code> 回退到之前的检查点。其余命令用到时再查即可。</p>
+      </div>
+    </div>
+
+    <div class="cmd-group">
+      <div class="cmd-group-head">
+        <span class="cmd-group-icon tint-blue"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+        <div>
+          <h3>启动与会话</h3>
+          <p>在系统终端（PowerShell / Terminal）中输入</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead>
+            <tr><th>命令</th><th>作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>claude</code></td><td>在当前目录启动交互式会话</td></tr>
+            <tr><td><code>claude "你的问题"</code></td><td>启动会话并直接发送第一个问题</td></tr>
+            <tr><td><code>claude -c</code></td><td>继续当前目录最近的一次会话（等价于 <code>--continue</code>）</td></tr>
+            <tr><td><code>claude --resume</code></td><td>打开历史会话列表，选择要恢复的会话</td></tr>
+            <tr><td><code>claude --resume &lt;会话名或ID&gt;</code></td><td>直接恢复指定的会话</td></tr>
+            <tr><td><code>claude --continue --fork-session</code></td><td>从最近一次会话分叉出新会话，原会话不受影响</td></tr>
+            <tr><td><code>claude -p "你的问题"</code></td><td>非交互模式：输出结果后退出，适合脚本或管道</td></tr>
+            <tr><td><code>claude --model &lt;模型&gt;</code></td><td>为本次会话指定模型</td></tr>
+            <tr><td><code>claude --effort high</code></td><td>为本次会话指定思考强度（low 到 max）</td></tr>
+            <tr><td><code>claude --add-dir &lt;目录&gt;</code></td><td>额外添加一个可访问的工作目录</td></tr>
+            <tr><td><code>claude --version</code></td><td>查看已安装的版本号</td></tr>
+            <tr><td><code>claude update</code></td><td>更新 Claude Code 到最新版本</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cmd-group">
+      <div class="cmd-group-head">
+        <span class="cmd-group-icon tint-accent"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <div>
+          <h3>模型与思考</h3>
+          <p>进入 Claude Code 会话后输入</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead>
+            <tr><th>命令</th><th>作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/model</code></td><td>打开模型选择器，切换当前会话使用的模型</td></tr>
+            <tr><td><code>/model opus</code></td><td>直接切换到指定模型（也可用 sonnet、haiku 或完整模型名）</td></tr>
+            <tr><td><code>/effort</code></td><td>设置思考强度：low、medium、high、xhigh、max 或 auto</td></tr>
+            <tr><td><code>/effort status</code></td><td>查看当前生效的思考强度</td></tr>
+            <tr><td><code>/usage</code></td><td>查看本次会话的用量与费用估算（<code>/cost</code> 为别名）</td></tr>
+            <tr><td><code>/status</code></td><td>查看版本、当前模型、账号与连接状态</td></tr>
+            <tr><td><code>/recap</code></td><td>生成当前会话的一句话总结</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cmd-group">
+      <div class="cmd-group-head">
+        <span class="cmd-group-icon tint-teal"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span>
+        <div>
+          <h3>上下文管理</h3>
+          <p>查看占用、压缩、恢复与回退</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead>
+            <tr><th>命令</th><th>作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/compact</code></td><td>压缩对话历史，释放上下文窗口</td></tr>
+            <tr><td><code>/compact 保留与登录模块相关的结论</code></td><td>压缩时按你的说明保留重点信息</td></tr>
+            <tr><td><code>/autocompact 500k</code></td><td>设置自动压缩的上下文阈值（<code>/autocompact auto</code> 恢复自动）</td></tr>
+            <tr><td><code>/context</code></td><td>查看上下文窗口的占用情况</td></tr>
+            <tr><td><code>/clear</code></td><td>清空上下文，开始一段新对话</td></tr>
+            <tr><td><code>/rewind</code></td><td>回退对话和代码到之前的检查点（别名 <code>/undo</code>）</td></tr>
+            <tr><td><code>/resume</code></td><td>在会话内切换到另一个历史会话</td></tr>
+            <tr><td><code>/rename &lt;名称&gt;</code></td><td>给当前会话命名，方便之后恢复</td></tr>
+            <tr><td><code>/export</code></td><td>把当前对话导出为文本文件</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cmd-group">
+      <div class="cmd-group-head">
+        <span class="cmd-group-icon tint-amber"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span>
+        <div>
+          <h3>项目与开发</h3>
+          <p>让 Claude Code 更好地理解和管理项目</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead>
+            <tr><th>命令</th><th>作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/init</code></td><td>为当前项目生成 CLAUDE.md 项目说明</td></tr>
+            <tr><td><code>/memory</code></td><td>查看和编辑 CLAUDE.md 与记忆</td></tr>
+            <tr><td><code>/plan</code></td><td>让 Claude 先给出计划再动手</td></tr>
+            <tr><td><code>/permissions</code></td><td>管理允许、询问和拒绝的权限规则</td></tr>
+            <tr><td><code>/config</code></td><td>打开设置界面</td></tr>
+            <tr><td><code>/diff</code></td><td>查看工作区中的改动</td></tr>
+            <tr><td><code>/review</code></td><td>审查当前改动或指定 PR（别名 <code>/code-review</code>）</td></tr>
+            <tr><td><code>/security-review</code></td><td>对当前分支的改动做安全审查</td></tr>
+            <tr><td><code>/doctor</code></td><td>检查安装与配置问题</td></tr>
+            <tr><td><code>/help</code></td><td>查看当前版本的全部可用命令</td></tr>
+            <tr><td><code>/exit</code></td><td>退出当前会话</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cmd-group">
+      <div class="cmd-group-head">
+        <span class="cmd-group-icon tint-blue"><svg class="ico" aria-hidden="true"><use href="#i-hex"/></svg></span>
+        <div>
+          <h3>扩展与集成</h3>
+          <p>管理插件、技能、子代理与外部工具</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead>
+            <tr><th>命令</th><th>作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/mcp</code></td><td>管理 MCP 服务器的连接状态与登录认证</td></tr>
+            <tr><td><code>/plugin</code></td><td>管理插件与插件市场</td></tr>
+            <tr><td><code>/skills</code></td><td>查看已安装的技能列表</td></tr>
+            <tr><td><code>/agents</code></td><td>管理子代理（<code>.claude/agents/</code>）</td></tr>
+            <tr><td><code>/add-dir &lt;路径&gt;</code></td><td>临时添加额外的工作目录</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stack">
+        <h3 style="font-size:1.02rem">常用快捷键</h3>
+        <div class="table-wrap">
+          <table class="cmd-table">
+            <thead>
+              <tr><th>快捷键</th><th>作用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Esc</code></td><td>中断当前操作</td></tr>
+              <tr><td><code>Esc</code> 连按两次（输入框为空时）</td><td>打开回退菜单，恢复之前的代码或对话</td></tr>
+              <tr><td><code>Shift + Tab</code></td><td>切换权限模式</td></tr>
+              <tr><td><code>Ctrl + C</code></td><td>中断当前操作；连续按两次退出</td></tr>
+              <tr><td><code>Ctrl + D</code></td><td>退出 Claude Code</td></tr>
+              <tr><td><code>Ctrl + R</code></td><td>搜索历史输入</td></tr>
+              <tr><td><code>Ctrl + O</code></td><td>展开或收起详细执行记录</td></tr>
+              <tr><td><code>Ctrl + G</code></td><td>在默认文本编辑器中编辑当前输入</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmd-note">快捷键可能随版本或终端环境略有差异，以 <code>/help</code> 和官方文档为准。</p>
+      </div>
+    </div>
+
+    <a class="next-link" href="#models">下一节：模型切换与思考强度 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  <!-- ============ 09 Models & effort ============ -->
+  <section id="models" aria-labelledby="h-models">
+    <header class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-no">3.1</span>进阶技巧 · 模型与思考强度</div>
+      <h2 id="h-models">模型切换与思考强度</h2>
+      <p class="sec-lead">Claude Code 支持在会话中随时切换模型，并可以为支持自适应推理的模型设置思考强度（effort）。搭配 DeepSeek 使用时，这两项同样可用。</p>
+    </header>
+
+    <h3 style="font-size:1.08rem;margin-bottom:14px">三种切换模型的方式</h3>
+    <div class="model-grid">
+      <div class="model-card">
+        <span class="model-k">方式 1 · 会话内</span>
+        <h3>使用 /model 随时切换</h3>
+        <p>输入 <code>/model</code> 打开模型选择器，也可以直接跟模型名切换。选择会保存为新会话的默认模型。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">会话内执行</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>/model
+/model opus
+/model sonnet</code></pre>
+        </div>
+      </div>
+      <div class="model-card">
+        <span class="model-k">方式 2 · 启动时</span>
+        <h3>使用 --model 指定</h3>
+        <p>只对本次会话生效，不改变默认配置。适合临时换一个模型来完成某项任务。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">系统终端</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>claude --model opus</code></pre>
+        </div>
+      </div>
+      <div class="model-card">
+        <span class="model-k">方式 3 · 默认配置</span>
+        <h3>写入 settings.json</h3>
+        <p>在 <code>~/.claude/settings.json</code> 中设置 <code>model</code> 字段，或用环境变量 <code>ANTHROPIC_MODEL</code> 指定默认模型。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">~/.claude/settings.json</span>
+          </div>
+          <pre class="term-body"><code>{
+  <span class="t-key">"model"</span>: <span class="t-str">"deepseek-flash[1m]"</span>
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-24">
+      <div class="stack">
+        <h3 style="font-size:1.02rem">DeepSeek 下的模型名称</h3>
+        <div class="table-wrap">
+          <table class="cmd-table">
+            <thead>
+              <tr><th>模型名</th><th>说明</th><th>适用场景</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>deepseek-flash[1m]</code></td><td>DeepSeek 官方 Claude Code 接入文档推荐的主模型，<code>[1m]</code> 表示启用 1M 上下文窗口</td><td>日常开发、长上下文任务</td></tr>
+              <tr><td><code>deepseek-v4-pro</code></td><td>更强的推理模型，按 V4 Pro 价格计费</td><td>复杂推理、疑难问题排查</td></tr>
+              <tr><td><code>deepseek-flash</code></td><td>轻量版本，官方配置中用于后台与子代理任务</td><td>子代理、轻量任务</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmd-note">使用 Claude 模型名时，DeepSeek 会按规则自动映射：<code>claude-opus*</code> → <code>deepseek-v4-pro</code>，<code>claude-sonnet*</code> 与 <code>claude-haiku*</code> → <code>deepseek-flash</code>。因此在 DeepSeek 接入下执行 <code>/model opus</code> 会使用 <code>deepseek-v4-pro</code>，<code>/model sonnet</code> 会使用 <code>deepseek-flash</code>。模型名称、上下文长度与计费以 DeepSeek 官方文档为准。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 12px">思考强度：/effort</h3>
+    <p class="sec-lead" style="font-size:.95rem;margin-bottom:16px">思考强度（effort）控制模型在动手前投入多少推理。级别越高，复杂问题处理得越深入，耗时和 token 消耗也相应增加；级别越低响应越快，更适合简单任务。可用级别取决于模型，如果设置了当前模型不支持的级别，Claude Code 会自动回退到可用的最高级别。对 DeepSeek 而言，其 Anthropic 兼容接口支持 <code>output_config.effort</code> 字段，官方接入文档建议将 <code>CLAUDE_CODE_EFFORT_LEVEL</code> 设为 <code>max</code>。</p>
+
+    <div class="effort-scale" role="group" aria-label="思考强度级别">
+      <div class="effort-step lv-1">
+        <span class="lv">low</span>
+        <strong>最快最省</strong>
+        <span>简单问答、格式调整</span>
+      </div>
+      <div class="effort-step lv-2">
+        <span class="lv">medium</span>
+        <strong>轻量推理</strong>
+        <span>小改动、代码解释</span>
+      </div>
+      <div class="effort-step lv-3">
+        <span class="lv">high</span>
+        <strong>常规强度</strong>
+        <span>日常开发任务</span>
+      </div>
+      <div class="effort-step lv-4">
+        <span class="lv">xhigh</span>
+        <strong>深度推理</strong>
+        <span>复杂重构与设计</span>
+      </div>
+      <div class="effort-step lv-5">
+        <span class="lv">max</span>
+        <strong>最高强度</strong>
+        <span>疑难问题、关键决策</span>
+      </div>
+      <div class="effort-step lv-auto">
+        <span class="lv">auto</span>
+        <strong>自动选择</strong>
+        <span>由 Claude Code 判断</span>
+      </div>
+    </div>
+
+    <div class="method-grid mt-24">
+      <div class="method-card">
+        <span class="method-tag">会话内</span>
+        <h3>用 /effort 随时调整</h3>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">会话内执行</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>/effort
+/effort high
+/effort status</code></pre>
+        </div>
+        <p class="muted" style="font-size:.86rem;line-height:1.75">不带参数时打开级别选项；也可以直接写成 <code>/effort high</code>。用 <code>/effort status</code> 查看当前生效的级别。</p>
+      </div>
+      <div class="method-card">
+        <span class="method-tag">启动与全局</span>
+        <h3>启动参数与环境变量</h3>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">系统终端</span>
+          </div>
+          <pre class="term-body"><code><span class="t-comment"># 只对本次会话生效</span>
+claude --effort high
+
+<span class="t-comment"># 写入环境变量，优先级最高</span>
+CLAUDE_CODE_EFFORT_LEVEL=max</code></pre>
+        </div>
+        <p class="muted" style="font-size:.86rem;line-height:1.75"><code>CLAUDE_CODE_EFFORT_LEVEL</code> 支持 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>，设为 <code>auto</code> 则不发送强度，由 API 使用模型默认值。它的优先级高于 <code>--effort</code> 和 <code>/effort</code>。</p>
+      </div>
+    </div>
+
+    <div class="stack stack-lg mt-24">
+      <div class="callout callout-tip">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <div class="callout-body">
+          <strong>按任务选择强度</strong>
+          <p>在 DeepSeek 接入下，思考过程产生的 token 同样计入输出用量。日常的简单修改不必一直开最高档；遇到复杂重构、疑难 Bug 或关键设计决策时，再切到 <code>high</code> 以上。</p>
+        </div>
+      </div>
+      <div class="callout callout-info">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <div class="callout-body">
+          <strong>固定思考预算：MAX_THINKING_TOKENS</strong>
+          <p>Claude Code 还支持用环境变量 <code>MAX_THINKING_TOKENS</code> 为采用固定思考预算的模型设置 token 上限，例如 <code>MAX_THINKING_TOKENS=8000</code>。对采用自适应推理的模型，应优先使用 effort 控制思考深度；具体行为以 Claude Code 与 DeepSeek 官方文档为准。</p>
+        </div>
+      </div>
+      <div class="callout callout-info">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <div class="callout-body">
+          <strong>一次性配置主模型、思考强度与自动压缩</strong>
+          <p>1.7 节的 <a href="#deepseek">DeepSeek 官方 settings.json 配置示例</a> 已经包含这些字段：<code>ANTHROPIC_MODEL</code> 指定主模型，<code>CLAUDE_CODE_EFFORT_LEVEL</code> 指定思考强度，<code>CLAUDE_CODE_AUTO_COMPACT_WINDOW</code> 指定自动压缩阈值。使用 cc-switch 时以最新预设为准。</p>
+        </div>
+      </div>
+    </div>
+
+    <a class="next-link" href="#context">下一节：上下文管理 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  <!-- ============ 10 Context management ============ -->
+  <section id="context" aria-labelledby="h-context">
+    <header class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-no">3.2</span>进阶技巧 · 上下文管理</div>
+      <h2 id="h-context">上下文管理：恢复、压缩与回退</h2>
+      <p class="sec-lead">上下文窗口决定了 Claude 在一次对话中能记住多少内容。任务越做越长时，学会查看占用、及时压缩、必要时回退，比频繁重开会话更高效。</p>
+    </header>
+
+    <h3 style="font-size:1.08rem;margin-bottom:14px">四个最常用的上下文命令</h3>
+    <div class="method-grid">
+      <div class="method-card">
+        <span class="method-tag">查看 · /context</span>
+        <h3>先看清上下文被什么占用了</h3>
+        <p class="muted" style="font-size:.88rem;line-height:1.78">用彩色网格显示系统提示、工具定义、MCP、记忆文件与对话各占多少，帮你判断该压缩对话，还是该关掉暂时用不到的 MCP 与插件。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">会话内执行</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>/context</code></pre>
+        </div>
+      </div>
+      <div class="method-card">
+        <span class="method-tag">压缩 · /compact</span>
+        <h3>把长对话总结成摘要继续工作</h3>
+        <p class="muted" style="font-size:.88rem;line-height:1.78">压缩会保留任务目标、关键结论和待办，文件改动不会丢失。可以附带说明，告诉 Claude 压缩时重点保留什么。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">会话内执行</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>/compact
+/compact 保留登录模块的修改结论和待办</code></pre>
+        </div>
+      </div>
+      <div class="method-card">
+        <span class="method-tag">自动 · /autocompact</span>
+        <h3>让 Claude Code 在合适的时机自动压缩</h3>
+        <p class="muted" style="font-size:.88rem;line-height:1.78">设置上下文达到多少 token 时自动压缩；<code>/autocompact auto</code> 恢复自动判断，也可以不带参数查看当前设置。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">会话内执行</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>/autocompact 500k
+/autocompact auto</code></pre>
+        </div>
+      </div>
+      <div class="method-card">
+        <span class="method-tag">重开 · /clear</span>
+        <h3>切换任务时清空上下文</h3>
+        <p class="muted" style="font-size:.88rem;line-height:1.78">开始一个全新话题时使用。当前对话的上下文会被清空，但之前的会话记录仍然保存在本地，可以随时用 <code>/resume</code> 或 <code>claude --resume</code> 找回。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">会话内执行</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>/clear</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 12px">恢复与回退</h3>
+    <div class="table-wrap">
+      <table class="cmd-table">
+        <thead>
+          <tr><th>需求</th><th>命令</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>继续最近一次会话</td><td><code>claude -c</code></td><td>在项目目录运行，直接回到最近一次会话</td></tr>
+          <tr><td>选择历史会话</td><td><code>claude --resume</code></td><td>打开会话列表；会话内可用 <code>/resume</code> 切换</td></tr>
+          <tr><td>恢复指定会话</td><td><code>claude --resume &lt;会话名或ID&gt;</code></td><td>配合 <code>/rename</code> 命名后更容易找到</td></tr>
+          <tr><td>从会话分叉</td><td><code>claude --continue --fork-session</code></td><td>保留原会话，新会话从头确认权限</td></tr>
+          <tr><td>回退到检查点</td><td><code>/rewind</code></td><td>或输入框为空时连按两次 <code>Esc</code>，可恢复对话和代码</td></tr>
+          <tr><td>给会话命名</td><td><code>/rename 支付模块重构</code></td><td>方便之后在会话列表中识别</td></tr>
+          <tr><td>一句话回顾</td><td><code>/recap</code></td><td>生成当前会话的一句话总结</td></tr>
+          <tr><td>导出对话</td><td><code>/export</code></td><td>把当前对话导出为文本文件</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 14px">长任务的标准流程</h3>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <h3>先给会话起个名字</h3>
+          <p>开始一项较长的任务时，先用 <code>/rename 支付模块重构</code> 命名，之后恢复会话时一眼就能找到。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <h3>工作一段，看一眼占用</h3>
+          <p>完成一个阶段后运行 <code>/context</code>，了解上下文窗口中对话、工具和记忆文件各占多少。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <h3>占用偏高时及时压缩</h3>
+          <p>执行 <code>/compact 保留已完成的修改和待办</code>，把前面的过程总结成摘要；也可以提前用 <code>/autocompact 500k</code> 设定自动压缩阈值。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <div class="step-body">
+          <h3>改错了就回退到检查点</h3>
+          <p>运行 <code>/rewind</code>，或在输入框为空时连按两次 <code>Esc</code>，选择要回到的检查点，恢复对话、代码或两者。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">5</span>
+        <div class="step-body">
+          <h3>换任务时清空，需要时再恢复</h3>
+          <p>新任务开始前用 <code>/clear</code> 清空上下文；需要回到旧任务时，在终端运行 <code>claude --resume</code>，或在会话内输入 <code>/resume</code>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack stack-lg mt-24">
+      <div class="callout callout-tip">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <div class="callout-body">
+          <strong>三个概念的区别</strong>
+          <p><code>/compact</code> 压缩的是对话内容，用摘要替换历史消息后继续工作；<code>/rewind</code> 回退到之前的检查点，影响对话与 Claude 修改过的文件；<code>/clear</code> 只清空当前上下文并开始新对话，不会删除磁盘上的代码与会话记录。</p>
+        </div>
+      </div>
+      <div class="callout callout-info">
+        <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+        <div class="callout-body">
+          <strong>用 CLAUDE.md 减少重复说明</strong>
+          <p>运行 <code>/init</code> 可以根据项目结构生成 <code>CLAUDE.md</code>，把项目约定、常用命令和目录说明写进去，后续会话会自动读取；<code>/memory</code> 可以查看和编辑这些记忆，也能避免每次在对话里重复粘贴同样的背景信息。</p>
+        </div>
+      </div>
+      <div class="callout callout-info">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <div class="callout-body">
+          <strong>DeepSeek 的 1M 上下文</strong>
+          <p>使用 <code>deepseek-flash[1m]</code> 时上下文窗口更大，DeepSeek 官方接入文档同时建议设置 <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432</code>，让自动压缩在合适的时机触发。上下文再大也建议及时压缩和清理，以保持回答质量并控制用量。</p>
+        </div>
+      </div>
+    </div>
+
+    <a class="next-link" href="#skills">下一节：Skills 技能 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  <!-- ============ 11 Skills ============ -->
+  <section id="skills" aria-labelledby="h-skills">
+    <header class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-no">4.1</span>能力扩展 · Skills 技能</div>
+      <h2 id="h-skills">Skills：把常用工作流固化成技能</h2>
+      <p class="sec-lead">Skill（技能）是一个包含 <code>SKILL.md</code> 的文件夹，里面用自然语言写好某类任务的步骤、规范和示例。Claude 会在任务匹配时自动加载，也可以在会话里输入 <code>/技能名</code> 手动调用。Skills 是自定义命令（<code>.claude/commands</code>）的推荐替代方式。</p>
+    </header>
+
+    <div class="mini-flow" role="group" aria-label="Skill 工作流程">
+      <div class="mf-node">
+        <span class="node-k">① 定义</span>
+        <strong>SKILL.md</strong>
+        <span>用自然语言写好步骤、规范与示例</span>
+      </div>
+      <div class="mf-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h32M28 5l8 7-8 7"/></svg></div>
+      <div class="mf-node mf-teal">
+        <span class="node-k">② 触发</span>
+        <strong>自动匹配或手动调用</strong>
+        <span>任务相关时自动加载，也可输入 /技能名</span>
+      </div>
+      <div class="mf-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h32M28 5l8 7-8 7"/></svg></div>
+      <div class="mf-node mf-warm">
+        <span class="node-k">③ 执行</span>
+        <strong>按固定流程完成任务</strong>
+        <span>步骤、格式和检查项保持一致</span>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 14px">三种安装方式</h3>
+    <div class="skills-methods">
+      <div class="method-card">
+        <span class="method-tag">方式 A · 插件市场（推荐）</span>
+        <h3>从官方插件市场安装</h3>
+        <p class="muted" style="font-size:.88rem;line-height:1.78">官方仓库 <code>anthropics/skills</code> 本身就是一个 Claude Code 插件市场。添加后可以用 <code>/plugin</code> 浏览并安装，也可以直接安装指定的技能包。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">会话内执行</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+/plugin install example-skills@anthropic-agent-skills</code></pre>
+        </div>
+        <p class="muted" style="font-size:.84rem;line-height:1.7">官方插件市场 <code>claude-plugins-official</code> 通常会在首次启动时自动注册，可以直接用 <code>/plugin install &lt;插件名&gt;@claude-plugins-official</code> 安装。</p>
+      </div>
+      <div class="method-card">
+        <span class="method-tag">方式 B · skills.sh 命令行</span>
+        <h3>用 skills CLI 安装到项目</h3>
+        <p class="muted" style="font-size:.88rem;line-height:1.78"><code>skills.sh</code> 是 Agent Skills 目录，提供 <code>npx skills add</code> 命令。在项目根目录执行，会把技能对应的 <code>SKILL.md</code> 安装到当前项目中。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">项目根目录 · 终端</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>npx skills add anthropics/skills</code></pre>
+        </div>
+        <p class="muted" style="font-size:.84rem;line-height:1.7">安装或修改技能后，重新启动 Claude Code，或使用 <code>/reload-skills</code> 重新扫描即可生效。</p>
+      </div>
+      <div class="method-card">
+        <span class="method-tag">方式 C · 手动安装</span>
+        <h3>把技能文件夹放进技能目录</h3>
+        <p class="muted" style="font-size:.88rem;line-height:1.78">每个技能一个文件夹，核心是其中的 <code>SKILL.md</code>。放在个人目录对所有项目生效，放在项目目录则可以随仓库与团队共享。</p>
+        <div class="path-value"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>~/.claude/skills/&lt;技能名&gt;/SKILL.md</div>
+        <div class="path-value"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>.claude/skills/&lt;技能名&gt;/SKILL.md</div>
+        <p class="muted" style="font-size:.84rem;line-height:1.7">前者是个人技能目录，后者是项目级技能目录。</p>
+      </div>
+    </div>
+
+    <div class="card mt-24">
+      <div class="stack">
+        <h3 style="font-size:1.02rem">管理已安装的技能</h3>
         <div class="table-wrap">
           <table class="cmd-table">
             <thead>
               <tr><th>命令</th><th>作用</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>claude</code></td><td>在当前目录启动交互式会话</td></tr>
-              <tr><td><code>claude "你的问题"</code></td><td>直接带着一个问题启动</td></tr>
-              <tr><td><code>claude -c</code></td><td>继续上一次的会话</td></tr>
-              <tr><td><code>claude --version</code></td><td>查看已安装的版本号</td></tr>
-              <tr><td><code>/help</code></td><td>在会话内查看全部可用命令</td></tr>
-              <tr><td><code>/exit</code></td><td>退出当前会话</td></tr>
+              <tr><td><code>/skills</code></td><td>列出可用技能，可按名称、描述或来源筛选</td></tr>
+              <tr><td><code>/reload-skills</code></td><td>重新扫描技能目录，新增或修改技能后无需重启</td></tr>
+              <tr><td><code>/frontend-design</code></td><td>直接调用指定技能（把名称换成你安装的技能）</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 14px">写一个自己的技能</h3>
+    <div class="stack">
+      <div class="term compact">
+        <div class="term-head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="term-title">技能目录结构</span>
+        </div>
+        <pre class="term-body"><code>~/.claude/skills/
+└── commit-helper/
+    └── SKILL.md</code></pre>
+      </div>
+      <div class="term">
+        <div class="term-head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="term-title">~/.claude/skills/commit-helper/SKILL.md</span>
+          <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+        </div>
+        <pre class="term-body wrap"><code>---
+name: commit-helper
+description: 根据 git diff 生成规范的中文提交信息。当用户要求提交代码或撰写 commit message 时使用。
+---
+
+1. 运行 git status 和 git diff --staged 查看本次改动
+2. 用一句话概括改动目的，不超过 50 字
+3. 按「类型: 简述」的格式输出提交信息，类型使用 feat、fix、docs、refactor、test、chore
+4. 未经用户确认，不要执行 git commit</code></pre>
+      </div>
+    </div>
+
+    <div class="callout callout-tip mt-24">
+      <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+      <div class="callout-body">
+        <strong>写好 description 是关键</strong>
+        <p>Claude 根据 <code>description</code> 判断什么时候加载技能，所以要同时写清楚「做什么」和「什么时候用」。如果希望某个技能只能手动触发（例如部署、发布这类有副作用的操作），在 frontmatter 中添加 <code>disable-model-invocation: true</code>。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 12px">推荐技能</h3>
+    <div class="table-wrap">
+      <table class="cmd-table">
+        <thead>
+          <tr><th>技能</th><th>用途</th><th>来源</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>frontend-design</code></td><td>前端界面设计规范与高质量实现</td><td>anthropics/skills</td></tr>
+          <tr><td><code>skill-creator</code></td><td>创建、迭代和优化新的技能</td><td>anthropics/skills</td></tr>
+          <tr><td><code>docx</code> / <code>pdf</code> / <code>pptx</code> / <code>xlsx</code></td><td>创建与编辑 Word、PDF、PPT、Excel 文档</td><td>anthropics/skills · document-skills</td></tr>
+          <tr><td><code>webapp-testing</code></td><td>使用 Playwright 驱动和测试本地 Web 应用</td><td>anthropics/skills</td></tr>
+          <tr><td><code>mcp-builder</code></td><td>按照最佳实践构建 MCP 服务器</td><td>anthropics/skills</td></tr>
+          <tr><td><code>web-artifacts-builder</code></td><td>构建复杂的前端页面与交互组件</td><td>anthropics/skills</td></tr>
+          <tr><td><code>canvas-design</code> / <code>theme-factory</code></td><td>视觉设计、排版与主题配色</td><td>anthropics/skills</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 12px">推荐资源</h3>
+    <div class="res-grid">
+      <a class="res-card" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-accent"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <span class="res-body">
+          <strong>anthropics/skills <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>github.com/anthropics/skills</code>
+          <span>官方技能仓库，包含文档处理、前端设计、技能创建等示例。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://github.com/anthropics/claude-plugins-official" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-blue"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></span>
+        <span class="res-body">
+          <strong>claude-plugins-official <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>github.com/anthropics/claude-plugins-official</code>
+          <span>Anthropic 官方插件市场，安装插件即可获得其中打包的技能与命令。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://skills.sh" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-teal"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <span class="res-body">
+          <strong>skills.sh <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>skills.sh</code>
+          <span>Agent Skills 目录，提供 <code>npx skills add</code> 命令行安装方式。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://github.com/travisvn/awesome-claude-skills" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-amber"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span>
+        <span class="res-body">
+          <strong>awesome-claude-skills <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>github.com/travisvn/awesome-claude-skills</code>
+          <span>社区维护的技能精选列表，适合发现新的技能与用法。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-blue"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span class="res-body">
+          <strong>Skills 官方文档 <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>code.claude.com/docs/en/skills</code>
+          <span>技能机制、frontmatter 字段与调用规则的完整说明。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://code.claude.com/docs/en/plugins/overview" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-amber"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span class="res-body">
+          <strong>Plugins 官方文档 <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>code.claude.com/docs/en/plugins/overview</code>
+          <span>插件与插件市场的概念、安装和发布方式。</span>
+        </span>
+      </a>
+    </div>
+
+    <a class="next-link" href="#mcp">下一节：MCP 扩展 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </section>
 
-  <!-- ============ 08 Practice cases ============ -->
+  <!-- ============ 12 MCP ============ -->
+  <section id="mcp" aria-labelledby="h-mcp">
+    <header class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-no">4.2</span>能力扩展 · MCP 扩展</div>
+      <h2 id="h-mcp">MCP：连接外部工具与数据</h2>
+      <p class="sec-lead">MCP（Model Context Protocol，模型上下文协议）是一套开放协议，让 Claude Code 能够连接浏览器、文档、代码仓库、数据库等外部工具和数据源。每个 MCP 服务器都会向 Claude Code 提供一组可以调用的工具。</p>
+    </header>
+
+    <div class="mini-flow" role="group" aria-label="MCP 工作方式">
+      <div class="mf-node">
+        <span class="node-k">① 客户端</span>
+        <strong>Claude Code</strong>
+        <span>发起工具调用并读取返回结果</span>
+      </div>
+      <div class="mf-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h32M28 5l8 7-8 7"/></svg></div>
+      <div class="mf-node mf-teal">
+        <span class="node-k">② 协议</span>
+        <strong>MCP</strong>
+        <span>统一的工具、资源与提示词接口</span>
+      </div>
+      <div class="mf-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h32M28 5l8 7-8 7"/></svg></div>
+      <div class="mf-node mf-warm">
+        <span class="node-k">③ 外部服务</span>
+        <strong>MCP 服务器</strong>
+        <span>浏览器、GitHub、文档、数据库等</span>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 12px">三种配置范围</h3>
+    <div class="scope-grid">
+      <div class="scope-card">
+        <span class="node-k">LOCAL · 默认</span>
+        <strong>项目本地</strong>
+        <p>只对当前项目生效，仅自己可见。用 <code>claude mcp add</code> 添加时默认使用该范围，记录在 <code>~/.claude.json</code> 中当前项目的条目里。</p>
+      </div>
+      <div class="scope-card">
+        <span class="node-k">PROJECT · 项目共享</span>
+        <strong>项目级配置</strong>
+        <p>写入项目根目录的 <code>.mcp.json</code>，可以提交到 Git 与团队共享。首次启用项目级服务器时，Claude Code 会先请求你的确认。</p>
+      </div>
+      <div class="scope-card">
+        <span class="node-k">USER · 全局</span>
+        <strong>用户全局</strong>
+        <p>添加时加上 <code>--scope user</code>，对所有项目生效、仅自己可见，适合个人常用的工具服务器。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 12px">添加与管理 MCP 服务器</h3>
+    <div class="method-grid">
+      <div class="method-card">
+        <span class="method-tag">添加</span>
+        <h3>claude mcp add 常用写法</h3>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">系统终端</span>
+          </div>
+          <pre class="term-body wrap"><code><span class="t-comment"># stdio：在本地启动一个服务进程</span>
+claude mcp add playwright npx @playwright/mcp@latest
+
+<span class="t-comment"># 带环境变量</span>
+claude mcp add --env FIRECRAWL_API_KEY=your-api-key firecrawl -- npx -y firecrawl-mcp@latest
+
+<span class="t-comment"># HTTP：连接远程服务器</span>
+claude mcp add --transport http github https://api.githubcopilot.com/mcp -H "Authorization: Bearer YOUR_GITHUB_PAT"
+
+<span class="t-comment"># 指定作用域为 user</span>
+claude mcp add --scope user playwright npx @playwright/mcp@latest</code></pre>
+        </div>
+      </div>
+      <div class="method-card">
+        <span class="method-tag">管理</span>
+        <h3>查看、移除与登录</h3>
+        <ul class="plain-list">
+          <li><code>claude mcp list</code><span>列出已配置的 MCP 服务器</span></li>
+          <li><code>claude mcp get &lt;名称&gt;</code><span>查看某个服务器的配置与状态</span></li>
+          <li><code>claude mcp remove &lt;名称&gt;</code><span>移除服务器</span></li>
+          <li><code>/mcp</code><span>会话内查看连接状态，完成 OAuth 登录、重连或启用/禁用</span></li>
+        </ul>
+        <p class="muted" style="font-size:.84rem;line-height:1.7">远程 MCP 服务器需要登录授权时，在会话内运行 <code>/mcp</code>，按提示在浏览器中完成认证即可。</p>
+      </div>
+    </div>
+
+    <div class="card mt-24">
+      <div class="stack">
+        <h3 style="font-size:1.02rem">.mcp.json 示例（项目级配置）</h3>
+        <div class="term">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">项目根目录 · .mcp.json</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body"><code>{
+  <span class="t-key">"mcpServers"</span>: {
+    <span class="t-key">"playwright"</span>: {
+      <span class="t-key">"type"</span>: <span class="t-str">"stdio"</span>,
+      <span class="t-key">"command"</span>: <span class="t-str">"npx"</span>,
+      <span class="t-key">"args"</span>: [<span class="t-str">"-y"</span>, <span class="t-str">"@playwright/mcp@latest"</span>]
+    },
+    <span class="t-key">"claude-code-docs"</span>: {
+      <span class="t-key">"type"</span>: <span class="t-str">"http"</span>,
+      <span class="t-key">"url"</span>: <span class="t-str">"https://code.claude.com/docs/mcp"</span>
+    }
+  }
+}</code></pre>
+        </div>
+        <p class="muted" style="font-size:.86rem;line-height:1.75">在项目根目录创建 <code>.mcp.json</code> 并提交到 Git，团队成员拉取后就能共享同一组 MCP 服务器；首次启用时 Claude Code 会先请求你的确认。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 12px">推荐 MCP 服务器</h3>
+    <div class="mcp-grid">
+      <article class="mcp-card">
+        <div class="mcp-top">
+          <div class="mcp-name">
+            <span class="tool-icon tint-teal"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <h3>Playwright MCP</h3>
+          </div>
+          <span class="mcp-tag">浏览器自动化</span>
+        </div>
+        <p>让 Claude 打开浏览器、点击元素、填写表单并截图，适合前端调试与端到端测试。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">安装命令</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>claude mcp add playwright npx @playwright/mcp@latest</code></pre>
+        </div>
+        <a class="mcp-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>github.com/microsoft/playwright-mcp</a>
+      </article>
+
+      <article class="mcp-card">
+        <div class="mcp-top">
+          <div class="mcp-name">
+            <span class="tool-icon tint-blue"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <h3>Chrome DevTools MCP</h3>
+          </div>
+          <span class="mcp-tag">性能调试</span>
+        </div>
+        <p>连接真实的 Chrome 浏览器，查看控制台日志、网络请求并分析页面性能。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">在 Claude Code 中安装插件</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+/plugin install chrome-devtools-mcp@chrome-devtools-plugins</code></pre>
+        </div>
+        <a class="mcp-link" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>github.com/ChromeDevTools/chrome-devtools-mcp</a>
+      </article>
+
+      <article class="mcp-card">
+        <div class="mcp-top">
+          <div class="mcp-name">
+            <span class="tool-icon tint-accent"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg></span>
+            <h3>GitHub MCP Server</h3>
+          </div>
+          <span class="mcp-tag">代码协作</span>
+        </div>
+        <p>读取和管理仓库、Issue 与 Pull Request，让 Claude Code 直接参与 GitHub 上的代码协作。需要先在 GitHub 创建 Personal Access Token。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">安装命令</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>claude mcp add --transport http github https://api.githubcopilot.com/mcp -H "Authorization: Bearer YOUR_GITHUB_PAT"</code></pre>
+        </div>
+        <a class="mcp-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>github.com/github/github-mcp-server</a>
+      </article>
+
+      <article class="mcp-card">
+        <div class="mcp-top">
+          <div class="mcp-name">
+            <span class="tool-icon tint-amber"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <h3>Context7</h3>
+          </div>
+          <span class="mcp-tag">文档检索</span>
+        </div>
+        <p>按版本检索最新的库与框架文档，减少因 API 过时产生的错误。安装时可按提示选择 CLI + Skills 或 MCP 模式。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">安装命令</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>npx ctx7 setup --claude</code></pre>
+        </div>
+        <a class="mcp-link" href="https://github.com/upstash/context7" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>github.com/upstash/context7</a>
+      </article>
+
+      <article class="mcp-card">
+        <div class="mcp-top">
+          <div class="mcp-name">
+            <span class="tool-icon tint-teal"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <h3>Firecrawl MCP</h3>
+          </div>
+          <span class="mcp-tag">网页抓取</span>
+        </div>
+        <p>搜索网页、抓取页面内容并提取结构化数据，适合资料调研与信息整理。需要 Firecrawl API Key。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">安装命令</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>claude mcp add --env FIRECRAWL_API_KEY=your-api-key firecrawl -- npx -y firecrawl-mcp@latest</code></pre>
+        </div>
+        <a class="mcp-link" href="https://github.com/firecrawl/firecrawl-mcp-server" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>github.com/firecrawl/firecrawl-mcp-server</a>
+      </article>
+
+      <article class="mcp-card">
+        <div class="mcp-top">
+          <div class="mcp-name">
+            <span class="tool-icon tint-blue"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <h3>官方参考服务器</h3>
+          </div>
+          <span class="mcp-tag">基础能力</span>
+        </div>
+        <p>Filesystem、Git、Memory、Fetch、Time 等官方维护的基础服务器，覆盖文件读写、Git 查询、知识记忆与网页抓取。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">安装示例 · Filesystem</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem ~/projects</code></pre>
+        </div>
+        <a class="mcp-link" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>github.com/modelcontextprotocol/servers</a>
+      </article>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 12px">推荐资源</h3>
+    <div class="res-grid">
+      <a class="res-card" href="https://registry.modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-accent"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <span class="res-body">
+          <strong>MCP 官方注册表 <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>registry.modelcontextprotocol.io</code>
+          <span>官方注册表，查找经过收录与规范描述的 MCP 服务器。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-teal"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>
+        <span class="res-body">
+          <strong>modelcontextprotocol/servers <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>github.com/modelcontextprotocol/servers</code>
+          <span>官方参考服务器：Filesystem、Git、Memory、Fetch、Time 等。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://github.com/punkpeye/awesome-mcp-servers" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-blue"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span>
+        <span class="res-body">
+          <strong>awesome-mcp-servers <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>github.com/punkpeye/awesome-mcp-servers</code>
+          <span>社区精选的 MCP 服务器列表，按类别整理，适合系统性地发现工具。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://smithery.ai" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-teal"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <span class="res-body">
+          <strong>Smithery <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>smithery.ai</code>
+          <span>MCP 服务器目录，可按客户端查看并生成安装配置。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://mcp.so" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-amber"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <span class="res-body">
+          <strong>mcp.so <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>mcp.so</code>
+          <span>MCP 服务器合集，支持搜索与按分类浏览。</span>
+        </span>
+      </a>
+      <a class="res-card" href="https://glama.ai/mcp/servers" target="_blank" rel="noopener noreferrer">
+        <span class="res-icon tint-blue"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <span class="res-body">
+          <strong>Glama MCP Servers <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></strong>
+          <code>glama.ai/mcp/servers</code>
+          <span>可搜索、按能力筛选的 MCP 服务器目录。</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="stack stack-lg mt-24">
+      <div class="callout callout-warn">
+        <svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg>
+        <div class="callout-body">
+          <strong>安装 MCP 服务器前先确认来源</strong>
+          <p>MCP 服务器可以读取文件、访问网络或调用外部服务。请优先选择官方或知名厂商维护的服务器；给 GitHub、Firecrawl 等服务的 Token 使用最小权限；涉及删除、发布、支付等操作时，保持人工确认。</p>
+        </div>
+      </div>
+      <div class="callout callout-info">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <div class="callout-body">
+          <strong>连接不上时先看 /mcp</strong>
+          <p>在会话内运行 <code>/mcp</code> 查看每个服务器的连接状态；需要 OAuth 认证的远程服务器要在 <code>/mcp</code> 中完成登录。也可以运行 <code>claude mcp list</code> 检查配置是否被正确读取。</p>
+        </div>
+      </div>
+    </div>
+
+    <a class="next-link" href="#cases">下一节：实战范例 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  <!-- ============ 13 Practice cases ============ -->
   <section id="cases" aria-labelledby="h-cases">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">08</span><span>STEP 08 · 实战范例</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">5.1</span>应用实战 · 实战范例</div>
       <h2 id="h-cases">Claude Code × DeepSeek 常见应用场景</h2>
       <p class="sec-lead">安装并接入 DeepSeek 之后，可以拿 Claude Code 做哪些事？下面整理了六个常见场景，覆盖日常开发中的典型任务。每个提问示例都可以直接复制，替换成你自己的项目名和文件名后使用。</p>
     </header>
@@ -1939,10 +3097,238 @@ Note: Claude Code might not be available in your country. Check supported countr
     </div>
   </section>
 
+  <!-- ============ 5.2 Campus scenarios ============ -->
+  <section id="campus" aria-labelledby="h-campus">
+    <header class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-no">5.2</span>应用实战 · 校园场景</div>
+      <h2 id="h-campus">校园场景：给本科生与研究生的实用案例</h2>
+      <p class="sec-lead">除了通用的开发任务，Claude Code 在课程学习与科研工作中也能派上用场。下面按本科生和研究生两类身份，各给出几个可以直接套用的场景与提问示例，替换成你的目录名和文件名即可。</p>
+    </header>
+
+    <div class="callout callout-warn" style="margin-bottom:26px">
+      <svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg>
+      <div class="callout-body">
+        <strong>使用前请留意学术规范</strong>
+        <p>Claude Code 适合用来查错、解释概念、整理资料和生成初稿，不能代替你完成作业或论文的核心内容。请遵守学校、课程和期刊关于生成式 AI 使用的规定，不要用工具伪造或篡改实验数据，引用与结论请亲自核对原文。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:0 0 14px">本科生：课程学习与项目实践</h3>
+    <div class="case-grid">
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">课程作业 · 数据处理</span>
+          <span class="case-idx">本科 01</span>
+        </div>
+        <h3>处理实验数据，生成图表与结果小结</h3>
+        <p class="case-desc">物理、化学、统计等课程的实验数据，手动整理和画图比较耗时。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>读取 data/ 目录下的实验数据 CSV，计算平均值和标准差，用 matplotlib 画出折线图保存到 figures/，并生成一份 Markdown 结果小结。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>写出数据处理脚本并运行，生成图表和结果说明；脚本可以保存下来，下次实验直接复用。</p>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">课程设计 · 项目开发</span>
+          <span class="case-idx">本科 02</span>
+        </div>
+        <h3>搭建课程项目骨架，写好运行说明</h3>
+        <p class="case-desc">课程设计或大作业刚起步，不清楚项目结构怎么组织。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>我想做一个图书管理系统，用 Flask 写后端、SQLite 存数据。请设计项目目录结构，搭好基础路由和数据库模型，并写一份 README 说明如何运行。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>按需求生成目录结构、示例代码和 README，后续可以在此基础上逐步补充功能。</p>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">复习备考 · 知识整理</span>
+          <span class="case-idx">本科 03</span>
+        </div>
+        <h3>把课件笔记整理成复习提纲和自测题</h3>
+        <p class="case-desc">期末复习时资料零散，需要一份结构清晰的提纲。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>读取 notes/ 目录下的课程笔记，按章节整理成 Markdown 复习提纲；每章末尾出 3 道自测题并附参考答案。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>通读笔记并归纳知识点，生成提纲和自测题；内容建议再对照教材或课件核对一遍。</p>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">算法学习 · 思路辅导</span>
+          <span class="case-idx">本科 04</span>
+        </div>
+        <h3>分析算法作业的边界情况和复杂度</h3>
+        <p class="case-desc">写完数据结构或算法题后，想确认思路是否严谨。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>这是我写的二分查找代码。请不要直接改写，先指出边界条件上可能出错的地方，分析时间复杂度和空间复杂度，再提示如何修正。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>逐行分析代码，指出边界问题并讲解复杂度；相比直接要答案，更容易真正理解思路。</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 style="font-size:1.08rem;margin:32px 0 14px">研究生：科研数据与论文写作</h3>
+    <div class="case-grid">
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">论文复现 · 环境配置</span>
+          <span class="case-idx">研究生 01</span>
+        </div>
+        <h3>跑通论文开源代码，先读懂项目结构</h3>
+        <p class="case-desc">复现论文时拿到开源仓库，依赖安装和报错往往最花时间。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>这是论文的开源代码。请先说明项目结构和入口文件，再按 requirements.txt 配置环境，运行 README 里的示例命令；遇到报错帮我分析原因并修复。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>梳理仓库结构，逐步安装依赖并运行示例；报错时定位到具体文件和版本问题。</p>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">科研数据 · 批量处理</span>
+          <span class="case-idx">研究生 02</span>
+        </div>
+        <h3>批量汇总实验结果，生成对比图</h3>
+        <p class="case-desc">多组实验、多个指标，每次都手动改脚本很费时间。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>写一个 Python 脚本，批量读取 results/ 下所有 CSV，按模型名称汇总各指标的平均值和标准差，输出 summary.csv，并生成对比柱状图。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>生成可复用的处理脚本，一次运行得到汇总表和图表；有新数据时替换目录重新运行即可。</p>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">论文写作 · LaTeX</span>
+          <span class="case-idx">研究生 03</span>
+        </div>
+        <h3>排查 LaTeX 编译错误，检查文献格式</h3>
+        <p class="case-desc">投稿前被编译报错和参考文献格式问题拖慢进度。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>运行 latexmk 编译 main.tex，找出报错原因并修复；再检查 references.bib 中各条目的格式是否统一，把缺失的字段列出来。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>运行编译命令定位错误位置，修复常见的语法和宏包问题，并逐条检查文献条目给出缺失提示。</p>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">文献综述 · 资料整理</span>
+          <span class="case-idx">研究生 04</span>
+        </div>
+        <h3>把多篇论文笔记整理成对照表</h3>
+        <p class="case-desc">文献读了不少，写综述时却很难横向对比。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>读取 papers/ 目录下的论文笔记，整理成一张对比表，字段包括研究问题、方法、数据集、主要结论和局限，并总结三条研究趋势。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>提取统一字段汇总成表格，并给出趋势总结；写入综述前请对照论文原文核实。</p>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">组会汇报 · PPT 准备</span>
+          <span class="case-idx">研究生 05</span>
+        </div>
+        <h3>把本周进展整理成组会汇报大纲</h3>
+        <p class="case-desc">每周组会都要汇报进展，从零写大纲比较费神。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>根据 weekly.md 和 figures/ 目录里的图表，整理一份 10 页左右的组会汇报大纲，包括研究问题、本周工作、实验结果和下一步计划。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>读取本周记录与图表，按汇报逻辑生成大纲；安装了 pptx 技能后还可以继续生成 PPT 文件。</p>
+        </div>
+      </article>
+      <article class="case-card">
+        <div class="case-top">
+          <span class="case-tag">学术写作 · 英文润色</span>
+          <span class="case-idx">研究生 06</span>
+        </div>
+        <h3>润色英文摘要，并说明修改理由</h3>
+        <p class="case-desc">摘要或回复信写完后，想检查语法和表达是否自然。</p>
+        <div class="term compact">
+          <div class="term-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">提问示例</span>
+            <button class="copy-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+          </div>
+          <pre class="term-body wrap"><code>读取 draft/abstract.md 中的英文摘要，在不改变原意和专业术语的前提下润色语法与表达，并用表格列出主要修改及原因。</code></pre>
+        </div>
+        <div class="case-out">
+          <span class="case-out-k"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>它会做什么</span>
+          <p>逐句修改并解释理由，保留原意和术语；投稿前仍需自己通读确认。</p>
+        </div>
+      </article>
+    </div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">「它会做什么」为典型效果说明，实际输出会因项目内容、文件格式和提问方式不同而有所差异。</p>
+
+    <a class="next-link" href="#faq">下一节：常见问题与排错 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+
   <!-- ============ FAQ ============ -->
   <section id="faq" aria-labelledby="h-faq">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">?</span><span>FAQ · 常见问题与排错</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">FAQ</span>参考 · 常见问题与排错</div>
       <h2 id="h-faq">常见问题与解决方法</h2>
       <p class="sec-lead">这里列出了安装和使用过程中常见的问题，点击标题展开解决方法。</p>
     </header>
@@ -1977,7 +3363,7 @@ Note: Claude Code might not be available in your country. Check supported countr
       <details class="faq-item">
         <summary><span>安装脚本下载失败、超时或一直卡住</span><span class="faq-plus"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
         <div class="faq-body">
-          <p>先确认 Clash Verge 正在运行且已开启系统代理，再用第 01 步的测试命令检查代理是否可用。仍然失败可以更换订阅节点后重试；每次都需要在同一个窗口里重新粘贴完整的三行命令。</p>
+          <p>先确认 Clash Verge 正在运行且已开启系统代理，再用 1.2 节的测试命令检查代理是否可用。仍然失败可以更换订阅节点后重试；每次都需要在同一个窗口里重新粘贴完整的三行命令。</p>
         </div>
       </details>
       <details class="faq-item">
@@ -2001,23 +3387,41 @@ Note: Claude Code might not be available in your country. Check supported countr
           <p>不需要。在 cc-switch 中启用 DeepSeek 后，请求会发往 DeepSeek 的 Anthropic 兼容接口，鉴权与计费均使用你的 DeepSeek API Key。</p>
         </div>
       </details>
+      <details class="faq-item">
+        <summary><span>切换模型后没有生效，或看不到想要的模型？</span><span class="faq-plus"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">
+          <p>在会话内输入 <code>/model</code> 查看当前可选的模型，<code>/status</code> 可以确认当前实际使用的模型。使用 DeepSeek 时，可用模型由 cc-switch 或 <code>ANTHROPIC_MODEL</code> 等环境变量决定；也可以在 cc-switch 中切换供应商后重新运行 <code>claude</code>。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary><span>对话变长后响应变慢，或提示上下文不足？</span><span class="faq-plus"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">
+          <p>先用 <code>/context</code> 查看上下文占用，再用 <code>/compact</code> 压缩对话历史，或直接 <code>/clear</code> 开始新对话。上下文快满时 Claude Code 也会自动压缩，可以用 <code>/autocompact 500k</code> 调整触发阈值。长期项目建议先运行 <code>/init</code> 生成 <code>CLAUDE.md</code>，把项目约定写进文件，避免每次重复说明。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Skills 和 MCP 有什么区别？</span><span class="faq-plus"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">
+          <p>Skill 是写给 Claude 看的工作说明书，内容是一段提示词和流程，不需要运行外部服务，适合固化编码规范、审查清单、文档模板等；MCP 是连接外部工具与数据源的协议，通常需要运行或连接一个服务器，适合操作浏览器、查询文档、访问代码仓库等。两者可以同时使用，例如用 Skill 规定工作流程，再通过 MCP 调用浏览器完成验证。</p>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- ============ Checklist ============ -->
   <section id="checklist" aria-labelledby="h-checklist">
     <header class="sec-head">
-      <div class="sec-eyebrow"><span class="sec-num">✓</span><span>CHECKLIST · 完成清单</span></div>
+      <div class="sec-eyebrow"><span class="sec-no">✓</span>参考 · 完成清单</div>
       <h2 id="h-checklist">对照清单，确认每一步都已完成</h2>
-      <p class="sec-lead">按教程操作完成后逐项勾选。进度会保存在当前浏览器中，下次打开仍可查看。</p>
+      <p class="sec-lead">按教程操作完成后逐项勾选：前 9 项对应安装与接入，后 3 项对应进阶用法。进度会保存在当前浏览器中，下次打开仍可查看。</p>
     </header>
 
     <div class="check-panel">
       <div class="check-progress-row">
         <div class="check-track" aria-hidden="true"><div class="check-fill" id="clFill"></div></div>
-        <span class="check-count" id="clCount">0 / 9</span>
+        <span class="check-count" id="clCount">0 / 12</span>
       </div>
-      <div class="check-list" role="group" aria-label="安装完成清单">
+      <div class="check-list" role="group" aria-label="教程完成清单">
         <label class="check-item">
           <input type="checkbox" data-check="c1">
           <span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
@@ -2063,9 +3467,24 @@ Note: Claude Code might not be available in your country. Check supported countr
           <span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
           <span class="check-text">已在 cc-switch 中启用 DeepSeek，并完成一次对话</span>
         </label>
+        <label class="check-item">
+          <input type="checkbox" data-check="c10">
+          <span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+          <span class="check-text">已用 <code>/model</code> 或 <code>/effort</code> 调整过模型与思考强度</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check="c11">
+          <span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+          <span class="check-text">已用 <code>/compact</code>、<code>/clear</code> 或 <code>/rewind</code> 管理过一次上下文</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check="c12">
+          <span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+          <span class="check-text">已安装并调用过一个 Skill 或 MCP 服务器</span>
+        </label>
       </div>
       <div class="check-foot">
-        <span class="hint">全部勾选后，Claude Code 就已准备就绪。</span>
+        <span class="hint">全部勾选后，你就已经掌握了 Claude Code 的日常使用与进阶用法。</span>
         <button class="btn-reset" id="resetChecklist" type="button"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>重置清单</button>
       </div>
     </div>
